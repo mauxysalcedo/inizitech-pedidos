@@ -316,7 +316,7 @@
     <input class="campo-input" id="cuotas" type="number" min="1" max="36" inputmode="numeric" placeholder="Ej: 6">
   </div>
 
-  <label class="campo" for="cumple">Fecha de cumpleaños</label>
+  <label class="campo" for="cumple">Fecha de nacimiento</label>
   <input class="campo-input" id="cumple" type="date">
 
   <label class="campo" for="correo">Correo</label>
@@ -644,7 +644,7 @@ function validarPedido() {
   if (!normalizarCelular(d.celular)) return falla('celular', 'Celular colombiano de 10 dígitos');
   if (dom && !d.municipio) return falla('municipio', 'Elige tu municipio');
   if (dom && d.direccion.length < 5) return falla('direccion', 'Escribe la dirección de entrega');
-  if (!d.cumple) return falla('cumple', 'Escribe tu fecha de cumpleaños');
+  if (!d.cumple) return falla('cumple', 'Escribe tu fecha de nacimiento');
   if (!d.correo) return falla('correo', 'Escribe tu correo');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo)) return falla('correo', 'El correo no parece válido');
   if (!d.pago) return falla('pagoContado', 'Elige cómo vas a pagar');
