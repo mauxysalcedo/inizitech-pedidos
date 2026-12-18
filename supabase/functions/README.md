@@ -8,11 +8,29 @@ El código de este repositorio es la copia de respaldo. **Supabase no se actuali
 | Carpeta | Para qué sirve | Quién la llama |
 |---|---|---|
 | `alerta-pedido/` | Manda a Telegram el aviso de cada pedido nuevo, con el botón 💰 Pagado o 📦 Entregado | Disparador `trg_alerta_pedido` en la tabla `pedidos` |
-| `telegram-webhook/` | Recibe los botones de Telegram y los comandos `/garantias` y `/garantia INZ-xxxx` | Telegram |
+| `telegram-webhook/` | Recibe los botones de Telegram y los comandos `/ventas` (informe del mes + Excel con el formato de la contabilidad, usa la plantilla `plantilla-ventas.xlsx` del almacenamiento `contabilidad`), `/garantias` y `/garantia INZ-xxxx` | Telegram |
 | `shopify-pedidos/` | Recibe los pedidos y pagos de la tienda Shopify | Shopify (webhooks `orders/create` y `orders/paid`) |
+| `recordatorio-pendientes/` | Avisa por Telegram los pedidos que siguen pendientes de pago | Tarea programada `recordatorio-pendientes`, todos los días a las 7:05 a. m. (hora de Colombia) |
 | `cumpleanos-diario/` | Avisa por Telegram quién cumple años hoy, con un botón que abre WhatsApp con el saludo escrito | Tarea programada `recordatorio-cumpleanos` en la base, todos los días a las 7:00 a. m. (hora de Colombia) |
 
 `cumpleanos-diario` solo actúa entre las 7:00 y las 9:59 a. m. de Colombia, solo envía una vez por día (tabla `recordatorios_enviados`) y no devuelve datos de clientes. Solo usa clientes que autorizaron el tratamiento de datos. Su migración está en `supabase/migrations/20261121000000_recordatorio_cumpleanos.sql`.
+
+## Migraciones de la base
+
+`supabase/migrations/` tiene todos los cambios de la base de pedidos, con el mismo número de versión que tienen en Supabase (revisado el 18/12/2026), salvo estos cuatro, que tienen otro número en el repo pero el mismo contenido:
+
+| En el repo | En Supabase |
+|---|---|
+| `20261116000000_base_inizitech.sql` | `20261118004144_base_inizitech` |
+| `20261118000000_publicos_seguros.sql` | `20261118004452_publicos_seguros` |
+| `20261121000000_recordatorio_cumpleanos.sql` | `20261121201835_recordatorio_cumpleanos` |
+| `20261121010000_recordatorio_pendientes.sql` | `20261121203056_recordatorio_pendientes` |
+
+Los cambios del agente de WhatsApp e Instagram (`bot_pausas`, `bot_memoria`, `bot_textos`, `bot_bitacora`…) están en el repo `inizitech-agente-whatsapp`, carpeta `supabase/`.
+
+Lo que no está en ninguna migración y se hizo desde el panel:
+- El almacenamiento (bucket) `contabilidad` con el archivo `plantilla-ventas.xlsx` que usa `/ventas`.
+- Los secretos de las funciones (ver abajo).
 
 ## Secretos (nunca en el código)
 
